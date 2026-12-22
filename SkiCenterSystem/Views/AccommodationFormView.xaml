@@ -1,0 +1,230 @@
+﻿<UserControl x:Class="SkiCenterSystem.Views.AccommodationFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F8FAFC">
+
+    <UserControl.Resources>
+
+        <Style x:Key="InputTextBoxStyle"
+               TargetType="TextBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD8E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="InputComboBoxStyle"
+               TargetType="ComboBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD8E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle"
+               TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#1E4F8C"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <Grid Margin="30">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+
+            <!-- RUBRIK -->
+
+            <StackPanel Grid.Row="0">
+
+                <TextBlock Text="Nytt boende"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#2A2F36"/>
+
+                <TextBlock Text="Registrera ett nytt boende i Ski-Center."
+                           FontSize="14"
+                           Foreground="#64748B"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+
+            <!-- FORMULÄR -->
+
+            <Border Grid.Row="2"
+                    Background="White"
+                    CornerRadius="14"
+                    Padding="28">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+
+                    <!-- FÄLT -->
+
+                    <Grid Grid.Row="0">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+
+                        <!-- VÄNSTER -->
+
+                        <StackPanel Grid.Column="0">
+
+                            <TextBlock Text="Boendenummer"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       Margin="0,0,0,6"/>
+
+                            <TextBox x:Name="AccommodationNumberTextBox"
+                                     Style="{StaticResource InputTextBoxStyle}"/>
+
+
+                            <TextBlock Text="Boendetyp"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       Margin="0,17,0,6"/>
+
+                            <ComboBox x:Name="AccommodationTypeComboBox"
+                                      Style="{StaticResource InputComboBoxStyle}"
+                                      DisplayMemberPath="Name"
+                                      SelectionChanged="AccommodationTypeComboBox_SelectionChanged"/>
+
+
+                            <TextBlock Text="Kapacitet"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       Margin="0,17,0,6"/>
+
+                            <TextBox x:Name="CapacityTextBox"
+                                     Style="{StaticResource InputTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Background="#F1F5F9"
+                                     Foreground="#475569"
+                                     ToolTip="Kapaciteten bestäms automatiskt av vald boendetyp."/>
+
+                            <TextBlock Text="Kapaciteten sätts automatiskt utifrån boendetyp."
+                                       FontSize="11"
+                                       Foreground="#64748B"
+                                       Margin="2,5,0,0"/>
+
+                        </StackPanel>
+
+
+                        <!-- HÖGER -->
+
+                        <StackPanel Grid.Column="2">
+
+                            <TextBlock Text="Status"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       Margin="0,0,0,6"/>
+
+                            <ComboBox x:Name="StatusComboBox"
+                                      Style="{StaticResource InputComboBoxStyle}">
+
+                                <ComboBoxItem Content="Tillgänglig"/>
+                                <ComboBoxItem Content="Upptagen"/>
+                                <ComboBoxItem Content="Ur drift"/>
+
+                            </ComboBox>
+
+
+                            <TextBlock Text="Beskrivning"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"
+                                       Margin="0,17,0,6"/>
+
+                            <TextBox x:Name="DescriptionTextBox"
+                                     Height="105"
+                                     Padding="12,9"
+                                     FontSize="14"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     Background="White"
+                                     BorderBrush="#CBD8E6"
+                                     BorderThickness="1"/>
+
+
+                            <CheckBox x:Name="IsActiveCheckBox"
+                                      Content="Boendet är aktivt"
+                                      IsChecked="True"
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="#334155"
+                                      Margin="0,18,0,0"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+
+                    <!-- KNAPPAR -->
+
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right">
+
+                        <Button Content="Avbryt"
+                                Width="110"
+                                Margin="0,0,12,0"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="CancelButton_Click"/>
+
+                        <Button Content="Spara boende"
+                                Width="145"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="SaveButton_Click"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</UserControl>

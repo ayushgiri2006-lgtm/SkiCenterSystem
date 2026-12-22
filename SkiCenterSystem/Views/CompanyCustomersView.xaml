@@ -1,0 +1,513 @@
+﻿<UserControl x:Class="SkiCenterSystem.Views.CompanyCustomersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F8FAFC">
+
+    <UserControl.Resources>
+
+        <!-- VANLIG FILTERKNAPP -->
+        <Style x:Key="FilterButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="34"/>
+
+            <Setter Property="MinWidth"
+                    Value="105"/>
+
+            <Setter Property="Padding"
+                    Value="16,0"/>
+
+            <Setter Property="Margin"
+                    Value="0,0,8,0"/>
+
+            <Setter Property="FontSize"
+                    Value="11"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="#475569"/>
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#CBD5E1"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+        </Style>
+
+
+        <!-- AKTIV FILTERKNAPP -->
+        <Style x:Key="ActiveFilterButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="34"/>
+
+            <Setter Property="MinWidth"
+                    Value="105"/>
+
+            <Setter Property="Padding"
+                    Value="16,0"/>
+
+            <Setter Property="Margin"
+                    Value="0,0,8,0"/>
+
+            <Setter Property="FontSize"
+                    Value="11"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="Background"
+                    Value="#1E4F8C"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <Grid Margin="30,22,30,24">
+
+        <Grid.RowDefinitions>
+
+            <!-- Tillbaka -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- Rubrik -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- Filter -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- Mellanrum -->
+            <RowDefinition Height="14"/>
+
+            <!-- Tabell -->
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+
+        <!-- ================================================= -->
+        <!-- TILLBAKA TILL ÖVERSIKT -->
+        <!-- ================================================= -->
+
+        <Button Grid.Row="0"
+                Content="←  Tillbaka till översikt"
+                HorizontalAlignment="Left"
+                Background="Transparent"
+                Foreground="#1E4F8C"
+                BorderThickness="0"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Padding="0,4"
+                Margin="0,0,0,14"
+                Click="BackButton_Click"/>
+
+
+        <!-- ================================================= -->
+        <!-- RUBRIK -->
+        <!-- ================================================= -->
+
+        <Grid Grid.Row="1"
+              Margin="0,0,0,18">
+
+            <StackPanel>
+
+                <TextBlock Text="Företagskunder"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#2A2F36"/>
+
+                <TextBlock Text="Se företagets godkännandestatus, rabatt och kreditgräns."
+                           FontSize="13"
+                           Foreground="#64748B"
+                           Margin="0,4,0,0"/>
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- ================================================= -->
+        <!-- FILTER -->
+        <!-- ================================================= -->
+
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="14">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                    <ColumnDefinition Width="*"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+
+                <!-- FILTERKNAPPAR -->
+
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal">
+
+                    <Button x:Name="AllButton"
+                            Content="Alla"
+                            Style="{StaticResource ActiveFilterButtonStyle}"
+                            Click="AllButton_Click"/>
+
+                    <Button x:Name="ApprovedButton"
+                            Content="✓  Godkända"
+                            Style="{StaticResource FilterButtonStyle}"
+                            Click="ApprovedButton_Click"/>
+
+                    <Button x:Name="PendingButton"
+                            Content="Ej godkända"
+                            Style="{StaticResource FilterButtonStyle}"
+                            Click="PendingButton_Click"/>
+
+                </StackPanel>
+
+
+                <!-- RÄKNARE -->
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <Border Background="#DCFCE7"
+                            CornerRadius="12"
+                            Padding="10,5"
+                            Margin="0,0,8,0">
+
+                        <TextBlock x:Name="ApprovedCountTextBlock"
+                                   Text="✓ 0 godkända"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#166534"/>
+
+                    </Border>
+
+
+                    <Border Background="#FEF3C7"
+                            CornerRadius="12"
+                            Padding="10,5">
+
+                        <TextBlock x:Name="PendingCountTextBlock"
+                                   Text="0 ej godkända"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#B45309"/>
+
+                    </Border>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ================================================= -->
+        <!-- TABELL -->
+        <!-- ================================================= -->
+
+        <Border Grid.Row="4"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="5">
+
+            <Grid>
+
+                <DataGrid x:Name="CompanyCustomersDataGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserResizeRows="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          Background="White"
+                          BorderThickness="0"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#EDF2F7"
+                          RowHeight="48"
+                          HeadersVisibility="Column">
+
+                    <!-- TABELLRUBRIKER -->
+
+                    <DataGrid.ColumnHeaderStyle>
+
+                        <Style TargetType="DataGridColumnHeader">
+
+                            <Setter Property="Background"
+                                    Value="#F1F5F9"/>
+
+                            <Setter Property="Foreground"
+                                    Value="#475569"/>
+
+                            <Setter Property="FontWeight"
+                                    Value="SemiBold"/>
+
+                            <Setter Property="FontSize"
+                                    Value="12"/>
+
+                            <Setter Property="Padding"
+                                    Value="12,0"/>
+
+                            <Setter Property="Height"
+                                    Value="42"/>
+
+                            <Setter Property="BorderThickness"
+                                    Value="0"/>
+
+                        </Style>
+
+                    </DataGrid.ColumnHeaderStyle>
+
+
+                    <!-- CELLER -->
+
+                    <DataGrid.CellStyle>
+
+                        <Style TargetType="DataGridCell">
+
+                            <Setter Property="Padding"
+                                    Value="12,0"/>
+
+                            <Setter Property="VerticalContentAlignment"
+                                    Value="Center"/>
+
+                            <Setter Property="BorderThickness"
+                                    Value="0"/>
+
+                            <Setter Property="Foreground"
+                                    Value="#334155"/>
+
+                            <Setter Property="FontSize"
+                                    Value="12"/>
+
+                        </Style>
+
+                    </DataGrid.CellStyle>
+
+
+                    <!-- RADER -->
+
+                    <DataGrid.RowStyle>
+
+                        <Style TargetType="DataGridRow">
+
+                            <Setter Property="Background"
+                                    Value="White"/>
+
+                            <Style.Triggers>
+
+                                <Trigger Property="IsMouseOver"
+                                         Value="True">
+
+                                    <Setter Property="Background"
+                                            Value="#F8FAFC"/>
+
+                                </Trigger>
+
+                                <Trigger Property="IsSelected"
+                                         Value="True">
+
+                                    <Setter Property="Background"
+                                            Value="#DCEAF7"/>
+
+                                </Trigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+
+                    </DataGrid.RowStyle>
+
+
+                    <!-- KOLUMNER -->
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Kundnr"
+                                            Binding="{Binding CustomerId}"
+                                            Width="80"/>
+
+
+                        <DataGridTextColumn Header="Företag"
+                                            Binding="{Binding Name}"
+                                            Width="*"/>
+
+
+                        <!-- STATUS -->
+
+                        <DataGridTemplateColumn Header="Status"
+                                                Width="145">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <Border x:Name="StatusBadge"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="10"
+                                            Padding="9,4">
+
+                                        <TextBlock x:Name="StatusText"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"/>
+
+                                    </Border>
+
+
+                                    <DataTemplate.Triggers>
+
+                                        <!-- GODKÄND -->
+
+                                        <DataTrigger Binding="{Binding IsApproved}"
+                                                     Value="True">
+
+                                            <Setter TargetName="StatusBadge"
+                                                    Property="Background"
+                                                    Value="#DCFCE7"/>
+
+                                            <Setter TargetName="StatusText"
+                                                    Property="Foreground"
+                                                    Value="#166534"/>
+
+                                            <Setter TargetName="StatusText"
+                                                    Property="Text"
+                                                    Value="✓ Godkänd"/>
+
+                                        </DataTrigger>
+
+
+                                        <!-- EJ GODKÄND -->
+
+                                        <DataTrigger Binding="{Binding IsApproved}"
+                                                     Value="False">
+
+                                            <Setter TargetName="StatusBadge"
+                                                    Property="Background"
+                                                    Value="#FEF3C7"/>
+
+                                            <Setter TargetName="StatusText"
+                                                    Property="Foreground"
+                                                    Value="#B45309"/>
+
+                                            <Setter TargetName="StatusText"
+                                                    Property="Text"
+                                                    Value="Ej godkänd"/>
+
+                                        </DataTrigger>
+
+                                    </DataTemplate.Triggers>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+
+                        <!-- RABATT -->
+
+                        <DataGridTextColumn Header="Rabatt"
+                                            Binding="{Binding Discount, StringFormat={}{0:0.##} %}"
+                                            Width="100"/>
+
+
+                        <!-- KREDITGRÄNS -->
+
+                        <DataGridTextColumn Header="Kreditgräns"
+                                            Binding="{Binding CreditLimit, StringFormat={}{0:N0} kr}"
+                                            Width="140"/>
+
+
+                        <!-- TELEFON -->
+
+                        <DataGridTextColumn Header="Telefon"
+                                            Binding="{Binding Phone}"
+                                            Width="150"/>
+
+
+                        <!-- E-POST -->
+
+                        <DataGridTextColumn Header="E-post"
+                                            Binding="{Binding Email}"
+                                            Width="220"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+
+                <!-- ================================================= -->
+                <!-- TOM LISTA -->
+                <!-- ================================================= -->
+
+                <Border x:Name="NoCompaniesPanel"
+                        Panel.ZIndex="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,100,0,0"
+                        Padding="30,20"
+                        Background="White"
+                        Visibility="Collapsed">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Inga företagskunder hittades"
+                                   HorizontalAlignment="Center"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="#334155"/>
+
+                        <TextBlock x:Name="NoCompaniesDescriptionTextBlock"
+                                   Text="Det finns inga företagskunder i det valda filtret."
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="#94A3B8"
+                                   Margin="0,6,0,0"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

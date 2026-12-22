@@ -1,0 +1,747 @@
+﻿<Window x:Class="SkiCenterSystem.Views.DashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fjälldalen Ski Center"
+        Width="1200"
+        Height="750"
+        MinWidth="1000"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Window.Resources>
+
+        <!-- ================================================= -->
+        <!-- VANLIG MENYKNAPP                                  -->
+        <!-- ================================================= -->
+
+        <Style x:Key="MenuButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="52"/>
+
+            <Setter Property="Margin"
+                    Value="0,0,0,6"/>
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontSize"
+                    Value="15"/>
+
+            <Setter Property="FontWeight"
+                    Value="Normal"/>
+
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Left"/>
+
+            <Setter Property="Padding"
+                    Value="18,0"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="MenuBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="MenuBorder"
+                                        Property="Background"
+                                        Value="#704D9AC1"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="MenuBorder"
+                                        Property="Background"
+                                        Value="#903B7FAF"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+        <!-- ================================================= -->
+        <!-- AKTIV MENYKNAPP                                   -->
+        <!-- ================================================= -->
+
+        <Style x:Key="ActiveMenuButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource MenuButtonStyle}">
+
+            <Setter Property="Background"
+                    Value="#36A5DF"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+        </Style>
+
+        <!-- Kompakt knappstil enbart för Skidshops extra menyval -->
+        <Style x:Key="SkiShopMenuButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource MenuButtonStyle}">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+
+    </Window.Resources>
+
+
+    <!-- ===================================================== -->
+    <!-- HELA FÖNSTRET                                         -->
+    <!-- ===================================================== -->
+
+    <Grid Background="#F8FAFC">
+
+        <Grid.ColumnDefinitions>
+
+            <!-- SIDOMENY -->
+            <ColumnDefinition Width="235"/>
+
+            <!-- HUVUDINNEHÅLL -->
+            <ColumnDefinition Width="*"/>
+
+        </Grid.ColumnDefinitions>
+
+
+        <!-- ================================================= -->
+        <!-- VÄNSTER SIDOMENY                                  -->
+        <!-- ================================================= -->
+
+        <Border Grid.Column="0"
+                Background="#123E67"
+                ClipToBounds="True">
+
+            <Grid>
+
+                <!-- ========================================= -->
+                <!-- BAKGRUNDSBILD                              -->
+                <!-- ========================================= -->
+
+                <Image Source="/Image/sidebar-background.png"
+                       Stretch="UniformToFill"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"
+                       IsHitTestVisible="False"/>
+
+
+                <!-- ========================================= -->
+                <!-- MÖRKBLÅ TONING ÖVER BILDEN                -->
+                <!-- Gör övre delen tydlig för logga/meny       -->
+                <!-- och låter bilden synas mer längst ner.     -->
+                <!-- ========================================= -->
+
+                <Rectangle IsHitTestVisible="False">
+
+                    <Rectangle.Fill>
+
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="0,1">
+
+                            <GradientStop Color="#F5123E67"
+                                          Offset="0"/>
+
+                            <GradientStop Color="#F0123E67"
+                                          Offset="0.28"/>
+
+                            <GradientStop Color="#DC123E67"
+                                          Offset="0.52"/>
+
+                            <GradientStop Color="#A8123E67"
+                                          Offset="0.70"/>
+
+                            <GradientStop Color="#60102F4E"
+                                          Offset="0.86"/>
+
+                            <GradientStop Color="#35102F4E"
+                                          Offset="1"/>
+
+                        </LinearGradientBrush>
+
+                    </Rectangle.Fill>
+
+                </Rectangle>
+
+
+                <!-- Extra mörk ton högst upp -->
+                <Rectangle Height="190"
+                           VerticalAlignment="Top"
+                           IsHitTestVisible="False">
+
+                    <Rectangle.Fill>
+
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="0,1">
+
+                            <GradientStop Color="#90103355"
+                                          Offset="0"/>
+
+                            <GradientStop Color="#00103355"
+                                          Offset="1"/>
+
+                        </LinearGradientBrush>
+
+                    </Rectangle.Fill>
+
+                </Rectangle>
+
+
+                <!-- ========================================= -->
+                <!-- INNEHÅLL OVANPÅ BILDEN                    -->
+                <!-- ========================================= -->
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+
+                        <!-- LOGO -->
+                        <RowDefinition Height="185"/>
+
+                        <!-- MENY -->
+                        <RowDefinition Height="*"/>
+
+                        <!-- LOGGA UT -->
+                        <RowDefinition Height="Auto"/>
+
+                    </Grid.RowDefinitions>
+
+
+                    <!-- ===================================== -->
+                    <!-- LOGOTYP                               -->
+                    <!-- ===================================== -->
+
+                    <StackPanel Grid.Row="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Margin="0,15,0,5">
+
+                        <!-- BERG -->
+
+                        <Viewbox Width="82"
+                                 Height="40">
+
+                            <Canvas Width="120"
+                                    Height="55">
+
+                                <Polyline Points="5,48 35,15 55,38 72,7 115,48"
+                                          Stroke="White"
+                                          StrokeThickness="6"
+                                          StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"/>
+
+                            </Canvas>
+
+                        </Viewbox>
+
+
+                        <!-- FJÄLLDALEN -->
+
+                        <TextBlock Text="FJÄLLDALEN"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,7,0,0"/>
+
+
+                        <!-- SKI CENTER -->
+
+                        <TextBlock Text="S K I   C E N T E R"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#E8F3FB"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,3,0,0"/>
+
+
+                        <!-- PERSONALSYSTEM -->
+
+                        <TextBlock Text="PERSONALSYSTEM"
+                                   FontSize="9"
+                                   Foreground="#D3E4F0"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,11,0,0"/>
+
+                    </StackPanel>
+
+
+                    <!-- ===================================== -->
+                    <!-- MENY                                  -->
+                    <!-- ===================================== -->
+
+                    <ScrollViewer Grid.Row="1"
+                                  Margin="15,5,15,4"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="True">
+                        <StackPanel>
+
+
+                            <!-- ÖVERSIKT -->
+
+                            <Button x:Name="OverviewButton"
+                                Style="{StaticResource ActiveMenuButtonStyle}"
+                                Click="OverviewButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="⌂"
+                                           FontSize="21"
+                                           Width="34"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Översikt"
+                                           VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+
+                            <!-- KUNDER -->
+
+                            <Button x:Name="CustomersButton"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="CustomersButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="♟"
+                                           FontSize="18"
+                                           Width="34"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Kunder"
+                                           VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+
+                            <!-- BOKNINGAR -->
+
+                            <Button x:Name="BookingsButton"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BookingsButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="▣"
+                                           FontSize="17"
+                                           Width="34"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Bokningar"
+                                           VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+
+                            <!-- BOENDE -->
+
+                            <Button x:Name="AccommodationButton"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="AccommodationButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="⌂"
+                                           FontSize="20"
+                                           Width="34"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Boende"
+                                           VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+
+                            <!--
+                            SKIDSHOP-KNAPPEN FINNS KVAR FÖR ATT
+                            INTE FÖRSTÖRA BEFINTLIG C#-KOD.
+
+                            DEN ÄR DOLD I DEN HÄR DESIGNEN.
+                        -->
+
+                            <Button x:Name="SkiShopButton"
+                                Visibility="Collapsed"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="SkiShopButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="⛷"
+                                           FontSize="18"
+                                           Width="34"/>
+
+                                    <TextBlock Text="Skidshop"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+
+                            <!-- Skidshops arbetsgenvägar – visas bara för rollen Skidshop -->
+                            <Button x:Name="NewRentalMenuButton" Visibility="Collapsed"
+                                Style="{StaticResource SkiShopMenuButtonStyle}" Click="NewRentalMenuButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="＋" FontSize="19" Width="27" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RentalShortcutLabel" Text="Ny uthyrning" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="ReservationsMenuButton" Visibility="Collapsed"
+                                Style="{StaticResource SkiShopMenuButtonStyle}" Click="ReservationsMenuButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="◇" FontSize="19" Width="27" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Reservationer" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="RentalsMenuButton" Visibility="Collapsed"
+                                Style="{StaticResource SkiShopMenuButtonStyle}" Click="RentalsMenuButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="↔" FontSize="19" Width="27" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Uthyrningshantering" FontSize="12.5" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="EquipmentMenuButton" Visibility="Collapsed"
+                                Style="{StaticResource SkiShopMenuButtonStyle}" Click="EquipmentMenuButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="▣" FontSize="17" Width="27" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Utrustningsregister" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Skidskola – för Reception, Skidshop, Chef och Administratör -->
+                            <Button x:Name="SkiSchoolButton" Visibility="Collapsed"
+                                Style="{StaticResource MenuButtonStyle}" Click="SkiSchoolButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="❄" FontSize="18" Width="27" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Skidskola" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- RAPPORTER -->
+
+                            <Button x:Name="ReportsButton"
+                                Visibility="Collapsed"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="ReportsButton_Click">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="▥"
+                                           FontSize="18"
+                                           Width="34"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Rapporter"
+                                           VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Button>
+
+                            <!-- PB16: Fakturaunderlag for Ekonomi och Administrator -->
+                            <Button x:Name="InvoiceBasisButton" Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="InvoiceBasisButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="▤" FontSize="19" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Fakturaunderlag" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- PB10: Ekonomisk betalningsöversikt -->
+                            <Button x:Name="EconomyPaymentsButton"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="EconomyPaymentsButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="▣" FontSize="19" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Betalningar" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- T023: Synlig endast för Chef och Administratör -->
+                            <Button x:Name="AuditHistoryButton"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="AuditHistoryButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="◷" FontSize="19" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Ändringshistorik" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+
+                            <!-- PB19 Grunduppgifter – endast Administratör -->
+                            <TextBlock x:Name="AdminMenuHeader"
+                                       Visibility="Collapsed"
+                                       Text="ADMINISTRATION"
+                                       Foreground="#B8D3EA"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Margin="18,12,0,6"/>
+                            
+                            <Button x:Name="AdminUsersButton"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="AdminUsersButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Användare" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="AdminRegistersButton"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="AdminRegistersButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="⚙" FontSize="18" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Grundregister" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="AdminPricesButton"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource MenuButtonStyle}"
+                                    Click="AdminPricesButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8EC;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="34" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Prislistor" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+
+                    <!-- ===================================== -->
+                    <!-- LOGGA UT                              -->
+                    <!-- ===================================== -->
+
+                    <StackPanel Grid.Row="2"
+                                Margin="15,0,15,22">
+
+                        <Border Height="1"
+                                Background="#70FFFFFF"
+                                Margin="4,0,4,15"/>
+
+
+                        <Button x:Name="LogoutButton"
+                                Height="50"
+                                Background="#75133252"
+                                Foreground="White"
+                                BorderBrush="#80A8C6DB"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="LogoutButton_Click">
+
+                            <Button.Template>
+
+                                <ControlTemplate TargetType="Button">
+
+                                    <Border x:Name="LogoutBorder"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8">
+
+                                        <StackPanel Orientation="Horizontal"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Margin="18,0,0,0">
+
+                                            <TextBlock Text="↪"
+                                                       Foreground="#FF6868"
+                                                       FontSize="21"
+                                                       Width="34"
+                                                       VerticalAlignment="Center"/>
+
+                                            <TextBlock Text="Logga ut"
+                                                       Foreground="White"
+                                                       FontSize="14"
+                                                       VerticalAlignment="Center"/>
+
+                                        </StackPanel>
+
+                                    </Border>
+
+
+                                    <ControlTemplate.Triggers>
+
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+
+                                            <Setter TargetName="LogoutBorder"
+                                                    Property="Background"
+                                                    Value="#A5214F73"/>
+
+                                        </Trigger>
+
+                                    </ControlTemplate.Triggers>
+
+                                </ControlTemplate>
+
+                            </Button.Template>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ================================================= -->
+        <!-- HÖGER SIDA                                       -->
+        <!-- BEHÅLLER BEFINTLIG FUNKTION                      -->
+        <!-- ================================================= -->
+
+        <Grid Grid.Column="1"
+              Background="#F8FAFC">
+
+            <Grid.RowDefinitions>
+
+                <!-- HEADER -->
+                <RowDefinition Height="85"/>
+
+                <!-- CONTENT -->
+                <RowDefinition Height="*"/>
+
+            </Grid.RowDefinitions>
+
+
+            <!-- ============================================= -->
+            <!-- HEADER                                        -->
+            <!-- ============================================= -->
+
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="#E7EDF3"
+                    BorderThickness="0,0,0,1">
+
+                <Grid Margin="30,0">
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="Auto"/>
+
+                    </Grid.ColumnDefinitions>
+
+
+                    <!-- TOM YTA -->
+                    <!-- Vi designar denna del senare -->
+
+
+                    <!-- INLOGGAD ANVÄNDARE -->
+
+                    <Border Grid.Column="1"
+                            Background="#F5F8FB"
+                            CornerRadius="8"
+                            Padding="15,8"
+                            VerticalAlignment="Center">
+
+                        <StackPanel>
+
+                            <TextBlock Text="Inloggad som"
+                                       FontSize="10"
+                                       Foreground="#7B8794"
+                                       HorizontalAlignment="Right"/>
+
+                            <TextBlock x:Name="UsernameTextBlock"
+                                       Text="Personal"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#2A2F36"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,2,0,0"/>
+
+                            <TextBlock x:Name="RoleTextBlock"
+                                       Text="Roll"
+                                       FontSize="10"
+                                       Foreground="#24689F"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,1,0,0"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Border>
+
+
+            <!-- ============================================= -->
+            <!-- INNEHÅLLSYTA                                  -->
+            <!-- ============================================= -->
+
+            <Border Grid.Row="1"
+                    Background="#F7F9FB">
+
+                <ContentControl x:Name="MainContent"/>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

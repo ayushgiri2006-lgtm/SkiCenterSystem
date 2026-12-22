@@ -1,0 +1,95 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+
+		<AssemblyName>SkiCenterSystem</AssemblyName>
+		<RootNamespace>SkiCenterSystem</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.21">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.21" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.21">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Images\Skidshop\alpinapjäxor.png" />
+		<None Remove="Images\Skidshop\alpinskidor.png" />
+		<None Remove="Images\Skidshop\bla.png" />
+		<None Remove="Images\Skidshop\gron.png" />
+		<None Remove="Images\Skidshop\langdskidor.png" />
+		<None Remove="Images\Skidshop\langdstavar.png" />
+		<None Remove="Images\Skidshop\längdpjäxor.png" />
+		<None Remove="Images\Skidshop\rod.png" />
+		<None Remove="Images\Skidshop\skidstavar.png" />
+		<None Remove="Images\Skidshop\snowboard.png" />
+		<None Remove="Images\Skidshop\snowboardskor.png" />
+		<None Remove="Images\Skidshop\snöskoter.png" />
+		<None Remove="Images\Skidshop\svart.png" />
+		<None Remove="Image\login-background.png" />
+		<None Remove="Image\sidebar-background.png" />
+		<None Remove="Image\ski-dashboard.png" />
+		<Resource Include="Images\Skidshop\bla.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Content Include="Image\login-background.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Image\sidebar-background.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Resource Include="Images\Skidshop\alpinapjäxor.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\alpinskidor.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\gron.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\langdskidor.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\langdstavar.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\längdpjäxor.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\rod.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\skidstavar.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\snowboard.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\snowboardskor.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\snöskoter.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Images\Skidshop\svart.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Image\ski-dashboard.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+	</ItemGroup>
+
+</Project>

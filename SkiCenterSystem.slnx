@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SkiCenterDatabaseTool/SkiCenterDatabaseTool.csproj" Id="80ada168-2457-4e76-bc8a-72a503f140d2" />
+  <Project Path="SkiCenterSystem/SkiCenterSystem.csproj" />
+</Solution>

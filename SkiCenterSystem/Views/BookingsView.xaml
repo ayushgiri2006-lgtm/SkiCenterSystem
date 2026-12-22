@@ -1,0 +1,273 @@
+﻿<UserControl x:Class="SkiCenterSystem.Views.BookingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F8FAFC">
+
+    <UserControl.Resources>
+
+        <Style x:Key="PrimaryButtonStyle"
+               TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#1E4F8C"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SearchBoxStyle"
+               TargetType="TextBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================================================= -->
+        <!-- RUBRIK -->
+        <!-- ================================================= -->
+
+        <Grid Grid.Row="0">
+
+            <StackPanel>
+
+                <TextBlock Text="Bokningar"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#2A2F36"/>
+
+                <TextBlock Text="Hantera och sök bland Ski-Centers bokningar."
+                           FontSize="14"
+                           Foreground="#64748B"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button x:Name="NewBookingButton"
+                    Content="+  Ny bokning"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CtaButtonStyle}"
+                    Click="NewBookingButton_Click"/>
+
+        </Grid>
+
+        <!-- ================================================= -->
+        <!-- SÖKNING -->
+        <!-- ================================================= -->
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="14">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="420"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid>
+
+                    <TextBox x:Name="SearchTextBox"
+                             Style="{StaticResource SearchBoxStyle}"
+                             TextChanged="SearchTextBox_TextChanged"/>
+
+                    <TextBlock Text="Sök bokningsnr, kund, boende, period eller status..."
+                               VerticalAlignment="Center"
+                               Margin="13,0,0,0"
+                               FontSize="13"
+                               Foreground="#94A3B8"
+                               IsHitTestVisible="False">
+
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+
+                                <Setter Property="Visibility"
+                                        Value="Collapsed"/>
+
+                                <Style.Triggers>
+
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}"
+                                                 Value="">
+
+                                        <Setter Property="Visibility"
+                                                Value="Visible"/>
+
+                                    </DataTrigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+                        </TextBlock.Style>
+
+                    </TextBlock>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ================================================= -->
+        <!-- BOKNINGSLISTA -->
+        <!-- ================================================= -->
+
+        <Border Grid.Row="4"
+                Background="White"
+                CornerRadius="10"
+                Padding="4">
+
+            <DataGrid x:Name="BookingsDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      Background="White"
+                      BorderThickness="0"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#EEF2F7"
+                      RowHeight="46"
+                      HeadersVisibility="Column"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto"
+                      MouseDoubleClick="BookingsDataGrid_MouseDoubleClick">
+
+                <!-- KOLUMNHUVUD -->
+
+                <DataGrid.ColumnHeaderStyle>
+
+                    <Style TargetType="DataGridColumnHeader">
+
+                        <Setter Property="Background"
+                                Value="#F1F5F9"/>
+
+                        <Setter Property="Foreground"
+                                Value="#334155"/>
+
+                        <Setter Property="FontWeight"
+                                Value="SemiBold"/>
+
+                        <Setter Property="FontSize"
+                                Value="12"/>
+
+                        <Setter Property="Padding"
+                                Value="10,0"/>
+
+                        <Setter Property="Height"
+                                Value="42"/>
+
+                        <Setter Property="BorderThickness"
+                                Value="0"/>
+
+                    </Style>
+
+                </DataGrid.ColumnHeaderStyle>
+
+                <!-- CELLER -->
+
+                <DataGrid.CellStyle>
+
+                    <Style TargetType="DataGridCell">
+
+                        <Setter Property="Padding"
+                                Value="10,0"/>
+
+                        <Setter Property="BorderThickness"
+                                Value="0"/>
+
+                        <Setter Property="VerticalContentAlignment"
+                                Value="Center"/>
+
+                        <Setter Property="Foreground"
+                                Value="#334155"/>
+
+                        <Setter Property="FontSize"
+                                Value="12"/>
+
+                    </Style>
+
+                </DataGrid.CellStyle>
+
+                <!-- KOLUMNER -->
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Bokningsnr"
+                                        Binding="{Binding BookingNumber}"
+                                        Width="125"/>
+
+                    <DataGridTextColumn Header="Kund"
+                                        Binding="{Binding CustomerName}"
+                                        Width="*"
+                                        MinWidth="135"/>
+
+                    <DataGridTextColumn Header="Boende"
+                                        Binding="{Binding AccommodationNumber}"
+                                        Width="80"/>
+
+                    <DataGridTextColumn Header="Typ"
+                                        Binding="{Binding AccommodationType}"
+                                        Width="105"/>
+
+                    <!--
+                        Period visas utifrån de faktiska
+                        in- och utcheckningsdatumen.
+                    -->
+
+                    <DataGridTextColumn Header="Period"
+                                        Binding="{Binding BookingPeriod}"
+                                        Width="85"/>
+
+                    <DataGridTextColumn Header="Incheckning"
+                                        Binding="{Binding CheckInDate, StringFormat={}{0:yyyy-MM-dd}}"
+                                        Width="105"/>
+
+                    <DataGridTextColumn Header="Utcheckning"
+                                        Binding="{Binding CheckOutDate, StringFormat={}{0:yyyy-MM-dd}}"
+                                        Width="105"/>
+
+                    <DataGridTextColumn Header="Gäster"
+                                        Binding="{Binding NumberOfGuests}"
+                                        Width="65"/>
+
+                    <DataGridTextColumn Header="Status"
+                                        Binding="{Binding Status}"
+                                        Width="95"/>
+
+                    <DataGridTextColumn Header="Betalning"
+                                        Binding="{Binding PaymentStatus}"
+                                        Width="100"/>
+
+                    <DataGridTextColumn Header="Pris"
+                                        Binding="{Binding TotalPrice, StringFormat={}{0:N0} kr}"
+                                        Width="100"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

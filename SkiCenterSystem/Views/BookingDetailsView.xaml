@@ -1,0 +1,546 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SkiCenterSystem.Views.BookingDetailsView" Background="#F5F7FA">
+
+    <UserControl.Resources>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2A2F36"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="InputComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Foreground" Value="#2A2F36"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="DateStyle" TargetType="DatePicker">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2A2F36"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#1E4F8C"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Background" Value="#EAF0F7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#9B3434"/>
+            <Setter Property="Background" Value="#FFF9F9"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="22,16,22,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="BOKNINGAR / DETALJER" FontSize="10" FontWeight="SemiBold" Foreground="#64748B"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                    <TextBlock x:Name="BookingCustomerHeaderText" Text="Kund" FontSize="24" FontWeight="Bold" Foreground="#1E4F8C" VerticalAlignment="Center"/>
+                    <Border Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="12,2,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="StatusSummaryTextBlock" FontWeight="SemiBold" FontSize="11" Foreground="#475569"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="Bokning " FontSize="12" Foreground="#64748B"/>
+                    <TextBlock x:Name="BookingNumberSummaryTextBlock" FontSize="12" FontWeight="SemiBold" Foreground="#2A2F36"/>
+                    <TextBlock Text="  ·  Boende " FontSize="12" Foreground="#64748B"/>
+                    <TextBlock x:Name="AccommodationSummaryTextBlock" FontSize="12" FontWeight="SemiBold" Foreground="#2A2F36"/>
+                    <TextBlock x:Name="BookingStayHeaderText" FontSize="12" Foreground="#64748B" Margin="6,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <Button Grid.Column="1" Content="← Tillbaka" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource SecondaryButtonStyle}" Click="BackButton_Click"/>
+        </Grid>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="11"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="Transparent" BorderBrush="#DFE6EE" BorderThickness="0,0,0,1" Padding="0,4,0,8">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="BookingTabButton" Content="Bokning" Click="BookingTabButton_Click" Height="37" Width="112" Margin="0,0,6,0" FontSize="13" FontWeight="SemiBold" Cursor="Hand" BorderThickness="0" Foreground="#64748B" Background="Transparent"/>
+                        <Button x:Name="PaymentTabButton" Content="Betalning" Click="PaymentTabButton_Click" Height="37" Width="112" Margin="0,0,6,0" FontSize="13" FontWeight="SemiBold" Cursor="Hand" BorderThickness="0" Foreground="#64748B" Background="Transparent"/>
+                        <Button x:Name="EmailTabButton" Content="E-post" Click="EmailTabButton_Click" Height="37" Width="112" FontSize="13" FontWeight="SemiBold" Cursor="Hand" BorderThickness="0" Foreground="#64748B" Background="Transparent"/>
+                    </StackPanel>
+                </Border>
+                <Grid Grid.Row="2">
+                    <Grid>
+                        <Grid x:Name="BookingTabPanel">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="14"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="14"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="14"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="22,20">
+                                    <StackPanel>
+                                        <TextBlock Text="Kund och boende" FontSize="18" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                        <TextBlock Text="Uppgifter om kunden och den bokade lägenheten" FontSize="12" Foreground="#64748B" Margin="0,4,0,20"/>
+                                        <TextBlock Text="KUND" Style="{StaticResource LabelStyle}"/>
+                                        <ComboBox x:Name="CustomerComboBox" Style="{StaticResource InputComboBoxStyle}" DisplayMemberPath="Name"/>
+                                        <TextBlock Text="BOKNINGSNUMMER" Style="{StaticResource LabelStyle}" Margin="0,14,0,7"/>
+                                        <TextBox x:Name="BookingNumberTextBox" Style="{StaticResource InputTextBoxStyle}" IsReadOnly="True" Background="#F1F5F9"/>
+                                        <TextBlock Text="BOKAT BOENDE" Style="{StaticResource LabelStyle}" Margin="0,14,0,7"/>
+                                        <TextBox x:Name="AccommodationTextBox" Style="{StaticResource InputTextBoxStyle}" IsReadOnly="True" Background="#F1F5F9"/>
+                                        <TextBlock Text="ANTAL GÄSTER" Style="{StaticResource LabelStyle}" Margin="0,14,0,7"/>
+                                        <TextBox x:Name="NumberOfGuestsTextBox" Style="{StaticResource InputTextBoxStyle}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="22,20">
+                                    <StackPanel>
+                                        <TextBlock Text="Vistelse och status" FontSize="18" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                        <TextBlock Text="Datum, bokningsvillkor och överenskommet pris" FontSize="12" Foreground="#64748B" Margin="0,4,0,20"/>
+                                        <TextBlock Text="BOKNINGSPERIOD" Style="{StaticResource LabelStyle}"/>
+                                        <ComboBox x:Name="BookingPeriodComboBox" Style="{StaticResource InputComboBoxStyle}" SelectionChanged="BookingPeriodComboBox_SelectionChanged">
+                                            <ComboBoxItem Content="Vecka"/>
+                                            <ComboBoxItem Content="Sön-fre"/>
+                                            <ComboBoxItem Content="Fre-sön"/>
+                                        </ComboBox>
+                                        <Grid Margin="0,16,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="INCHECKNING" Style="{StaticResource LabelStyle}"/>
+                                                <DatePicker x:Name="CheckInDatePicker" Style="{StaticResource DateStyle}" SelectedDateChanged="CheckInDatePicker_SelectedDateChanged"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="UTCHECKNING" Style="{StaticResource LabelStyle}"/>
+                                                <DatePicker x:Name="CheckOutDatePicker" Style="{StaticResource DateStyle}" IsEnabled="False"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="BOKNINGSSTATUS" Style="{StaticResource LabelStyle}" Margin="0,14,0,7"/>
+                                        <ComboBox x:Name="StatusComboBox" Style="{StaticResource InputComboBoxStyle}">
+                                            <ComboBoxItem Content="Preliminär"/>
+                                            <ComboBoxItem Content="Definitiv"/>
+                                            <ComboBoxItem Content="Avbokad"/>
+                                        </ComboBox>
+                                        <Border Background="#F7F9FC" CornerRadius="9" Padding="12" Margin="0,16,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="AVTALAT TOTALPRIS" Style="{StaticResource LabelStyle}"/>
+                                                <TextBox x:Name="TotalPriceTextBox" Style="{StaticResource InputTextBoxStyle}" IsReadOnly="True" Background="White" FontSize="18" FontWeight="SemiBold"/>
+                                                <TextBlock Text="Priset är låst för den här bokningen." FontSize="11" Foreground="#64748B" Margin="0,7,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <!-- In- och utcheckning: egna tider, skilda från bokningsstatus -->
+                            <Border Grid.Row="2" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="20,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Incheckning och utcheckning" FontSize="17" FontWeight="SemiBold" Foreground="#1E4F8C"/>
+                                        <TextBlock x:Name="StayActionStatusText" Text="Hämtar incheckningsstatus ..." FontSize="13" FontWeight="SemiBold" Foreground="#334155" Margin="0,8,0,0"/>
+                                        <TextBlock x:Name="StayActionHelpText" Text="Incheckning registreras i receptionen när gästen är på plats." TextWrapping="Wrap" MaxWidth="620" Foreground="#64748B" FontSize="12" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                        <Button x:Name="CheckInGuestButton" Content="Checka in" Click="CheckInGuestButton_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0"/>
+                                        <Button x:Name="CheckOutGuestButton" Content="Checka ut" Click="CheckOutGuestButton_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Row="4" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="20,16">
+                                <StackPanel>
+                                    <TextBlock Text="Kommentar" FontSize="16" FontWeight="SemiBold" Foreground="#1E4F8C"/>
+                                    <TextBlock Text="Intern information om bokningen" FontSize="11" Foreground="#64748B" Margin="0,3,0,10"/>
+                                    <TextBox x:Name="CommentTextBox" Height="68" Padding="12,8" FontSize="13" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Background="White" BorderBrush="#CBD5E1" BorderThickness="1"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="6" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="16,12">
+                                <Grid>
+                                    <Button x:Name="CancelBookingButton" Content="Avboka bokning" HorizontalAlignment="Left" Style="{StaticResource DangerButtonStyle}" Click="DeleteButton_Click"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Content="Avbryt" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" Click="BackButton_Click"/>
+                                        <Button x:Name="SaveChangesButton" Content="Spara ändringar" Style="{StaticResource PrimaryButtonStyle}" Click="SaveButton_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <!-- Betalningsvy enligt referensdesign: kompakt översikt + två kolumner -->
+                        <Border x:Name="PaymentTabPanel" Visibility="Collapsed" Background="Transparent" BorderThickness="0" MaxWidth="1060" HorizontalAlignment="Stretch">
+                            <StackPanel>
+                                <Border Background="White" CornerRadius="10" BorderBrush="#DFE6EE" BorderThickness="1" Padding="18,14">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="Sammanfattning av betalningar" FontSize="18" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                                <TextBlock x:Name="PaymentBookingCustomerText" Visibility="Collapsed"/>
+                                                <TextBlock x:Name="PaymentBookingStayText" Visibility="Collapsed"/>
+                                                <TextBlock x:Name="SkiShopBookingIdText" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="BOKNINGENS EKONOMI" Foreground="#64748B" FontSize="11" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="TOTAL KOSTNAD" FontSize="10" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="AllPaymentsTotalText" FontSize="23" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="BETALT" FontSize="10" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="AllPaymentsPaidText" FontSize="23" FontWeight="Bold" Foreground="#27835D"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="KVAR ATT BETALA" FontSize="10" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="AllPaymentsRemainingText" FontSize="23" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid Height="4" Background="#E2E8F0" Margin="0,11,0,0">
+                                            <Border x:Name="PaymentProgressBar" HorizontalAlignment="Left" Background="#1E4F8C" CornerRadius="3" Width="0"/>
+                                        </Grid>
+                                        <TextBlock x:Name="PaymentProgressText" Text="0 % betalt" FontSize="10" Foreground="#64748B" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="PaymentAlertBorder" Margin="0,12,0,12" Background="#FFF1F2" CornerRadius="10" BorderBrush="#F1A9AF" BorderThickness="1" Padding="17,15" Visibility="Collapsed">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="9" Background="#FEE2E2" VerticalAlignment="Top" Margin="0,0,13,0">
+                                            <TextBlock Text="!" FontSize="20" FontWeight="Bold" Foreground="#B91C1C" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="FÖRSENAD BOENDEBETALNING" FontSize="14" FontWeight="Bold" Foreground="#991B1B"/>
+                                            <TextBlock x:Name="PaymentAlertText" Margin="0,5,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#7F1D1D"/>
+                                            <TextBlock Text="Kontrollera mottagen betalning innan du registrerar den i systemet." Margin="0,7,0,0" TextWrapping="Wrap" FontSize="11" Foreground="#9F4343"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="Kostnader per verksamhet" FontSize="16" FontWeight="Bold" Foreground="#1E4F8C" Margin="2,5,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="14"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Background="White" Margin="0,0,0,0" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="16,14" VerticalAlignment="Top" Grid.Column="0">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="01  ·  Boende" FontSize="17" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                                        <TextBlock Text="Boendets avtalade kostnad och betalningsplan" FontSize="11" Foreground="#64748B"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" x:Name="PaymentStatusTextBlock" FontSize="11" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <UniformGrid Columns="3" Margin="0,13,0,10">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Totalt" FontSize="10" Foreground="#64748B"/>
+                                                        <TextBlock x:Name="PaymentTotalTextBlock" FontWeight="Bold" FontSize="15"/>
+                                                    </StackPanel>
+                                                    <StackPanel>
+                                                        <TextBlock Text="Betalt" FontSize="10" Foreground="#64748B"/>
+                                                        <TextBlock x:Name="PaidAmountTextBlock" FontWeight="Bold" FontSize="15" Foreground="#27835D"/>
+                                                    </StackPanel>
+                                                    <StackPanel>
+                                                        <TextBlock Text="Återstår" FontSize="10" Foreground="#64748B"/>
+                                                        <TextBlock x:Name="RemainingAmountTextBlock" FontWeight="Bold" FontSize="15" Foreground="#2A2F36"/>
+                                                    </StackPanel>
+                                                </UniformGrid>
+                                                <Border Background="#F5F7FA" Padding="11,8" CornerRadius="9">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel>
+                                                            <TextBlock x:Name="FirstPaymentTitleTextBlock" FontWeight="SemiBold" FontSize="11" Foreground="#1E4F8C"/>
+                                                            <TextBlock x:Name="FirstPaymentDueDateTextBlock" FontSize="10" Foreground="#64748B"/>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" x:Name="FirstPaymentAmountTextBlock" FontWeight="Bold" FontSize="15" Foreground="#1E4F8C" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Border>
+                                                <StackPanel x:Name="FinalPaymentPanel" Margin="0,6,0,0">
+                                                    <TextBlock Text="Slutbetalning" FontWeight="SemiBold" FontSize="11" Foreground="#1E4F8C"/>
+                                                    <TextBlock x:Name="FinalPaymentAmountTextBlock" FontWeight="SemiBold" FontSize="13" Foreground="#1E4F8C"/>
+                                                    <TextBlock x:Name="FinalPaymentDueDateTextBlock" FontSize="10" Foreground="#64748B" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                                <Border x:Name="FinalPaymentDivider" Visibility="Collapsed"/>
+                                                <Border x:Name="ImmediatePaymentBorder" Visibility="Collapsed" Background="#F5F7FA" CornerRadius="6" Padding="8" Margin="0,6,0,0">
+                                                    <TextBlock x:Name="ImmediatePaymentTextBlock" Foreground="#475569" FontSize="10" TextWrapping="Wrap"/>
+                                                </Border>
+                                                <TextBlock x:Name="NextPaymentTextBlock" Visibility="Collapsed"/>
+                                                <Button x:Name="RegisterPaymentButton" Content="Registrera boendebetalning" Style="{StaticResource PrimaryButtonStyle}" Click="RegisterPaymentButton_Click" Margin="0,10,0,0" HorizontalAlignment="Left" IsEnabled="False"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <StackPanel Grid.Column="2">
+                                            <Border Background="White" Margin="0,0,0,12" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel>
+                                                            <TextBlock Text="02  ·  Skidshop" FontSize="17" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                                            <TextBlock Text="Kopplade uthyrningar och betalningar" FontSize="11" Foreground="#64748B"/>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" x:Name="SkiShopOutstandingText" Foreground="#2A2F36" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                    <UniformGrid Columns="3" Margin="0,13,0,12">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Totalt" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiShopTotalText" FontSize="15" FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                        <StackPanel>
+                                                            <TextBlock Text="Betalt" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiShopPaidText" FontSize="15" FontWeight="Bold" Foreground="#27835D"/>
+                                                        </StackPanel>
+                                                        <StackPanel>
+                                                            <TextBlock Text="Återstår" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiShopRemainingText" FontSize="15" FontWeight="Bold" Foreground="#2A2F36"/>
+                                                        </StackPanel>
+                                                    </UniformGrid>
+                                                    <TextBlock x:Name="SkiShopEmptyText" TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,4"/>
+                                                    <ItemsControl x:Name="SkiShopPaymentsList">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="*"/>
+                                                                            <ColumnDefinition Width="Auto"/>
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <StackPanel>
+                                                                            <TextBlock Text="{Binding RentalNumber}" FontSize="10" Foreground="#64748B"/>
+                                                                            <TextBlock Text="{Binding EquipmentDescription}" FontSize="12" FontWeight="SemiBold" Foreground="#1E4F8C" TextWrapping="Wrap"/>
+                                                                            <TextBlock Text="{Binding RentalPeriod}" FontSize="10" Foreground="#64748B"/>
+                                                                        </StackPanel>
+                                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="8,0,0,0">
+                                                                            <TextBlock Text="{Binding AmountDisplay}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right"/>
+                                                                            <TextBlock Text="{Binding Status}" Foreground="#2A2F36" FontWeight="SemiBold" FontSize="11" HorizontalAlignment="Right"/>
+                                                                            <Button Content="Markera som betald" Tag="{Binding PaymentId}" IsEnabled="{Binding CanRegister}" Click="RegisterSkiShopPayment_Click" Margin="0,8,0,0" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <TextBlock x:Name="SkiShopSummaryText" Visibility="Collapsed"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Margin="0" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                                                <StackPanel>
+                                                    <DockPanel LastChildFill="True">
+                                                        <Border x:Name="SkiSchoolOverallStatusBorder" DockPanel.Dock="Right" Background="#E8F7ED" CornerRadius="8" Padding="11,5" Visibility="Collapsed">
+                                                            <TextBlock x:Name="SkiSchoolOverallStatusText" Text="✓ Alla betalda" FontSize="11" FontWeight="SemiBold" Foreground="#23784B"/>
+                                                        </Border>
+                                                        <TextBlock Text="03  ·  Skidskola" FontSize="17" FontWeight="Bold" Foreground="#1E4F8C" VerticalAlignment="Center"/>
+                                                    </DockPanel>
+                                                    <TextBlock Text="Kursavgifter som har lagts på denna boendebokning" FontSize="11" Foreground="#64748B"/>
+                                                    <UniformGrid Columns="3" Margin="0,13,0,12">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Totalt" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiSchoolTotalText" FontSize="15" FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                        <StackPanel>
+                                                            <TextBlock Text="Betalt" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiSchoolPaidText" FontSize="15" FontWeight="Bold" Foreground="#27835D"/>
+                                                        </StackPanel>
+                                                        <StackPanel>
+                                                            <TextBlock Text="Återstår" FontSize="10" Foreground="#64748B"/>
+                                                            <TextBlock x:Name="SkiSchoolRemainingText" FontSize="15" FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                    </UniformGrid>
+                                                    <TextBlock x:Name="SkiSchoolEmptyText" Text="Inga skidskoleavgifter är kopplade till bokningen." Foreground="#64748B" FontSize="11"/>
+                                                    <ItemsControl x:Name="SkiSchoolPaymentsList">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border Background="#F8FBFE" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="8" Padding="11,9" Margin="0,0,0,6">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="*"/>
+                                                                            <ColumnDefinition Width="Auto"/>
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <StackPanel>
+                                                                            <TextBlock Text="{Binding ParticipantName}" FontSize="13" FontWeight="SemiBold" Foreground="#1E4F8C"/>
+                                                                            <TextBlock Text="{Binding CourseName}" FontSize="11" Foreground="#64748B"/>
+                                                                        </StackPanel>
+                                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="12,0,0,0">
+                                                                            <TextBlock Text="{Binding AmountDisplay}" FontWeight="Bold" FontSize="13" HorizontalAlignment="Right"/>
+                                                                            <TextBlock Text="{Binding Status}" FontSize="11" HorizontalAlignment="Right" Visibility="Collapsed"/>
+                                                                            <Border Background="#E8F7ED" CornerRadius="7" Padding="10,5" Margin="0,8,0,0" HorizontalAlignment="Right">
+                                                                                <Border.Style>
+                                                                                    <Style TargetType="Border">
+                                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding Status}" Value="Betald">
+                                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Border.Style>
+                                                                                <TextBlock Text="✓ Betald" Foreground="#23784B" FontWeight="SemiBold" FontSize="12"/>
+                                                                            </Border>
+                                                                            <Border Background="#FFF2E2" CornerRadius="7" Padding="10,5" Margin="0,8,0,0" HorizontalAlignment="Right">
+                                                                                <Border.Style>
+                                                                                    <Style TargetType="Border">
+                                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding Status}" Value="Återbetald">
+                                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Border.Style>
+                                                                                <TextBlock Text="Återbetald" Foreground="#98601F" FontWeight="SemiBold" FontSize="12"/>
+                                                                            </Border>
+                                                                            <Button Content="Bekräfta betalning" Tag="{Binding PaymentId}" Click="RegisterSkiSchoolPayment_Click" Margin="0,8,0,0" HorizontalAlignment="Right">
+                                                                                <Button.Style>
+                                                                                    <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+                                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding CanRegister}" Value="False">
+                                                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Button.Style>
+                                                                            </Button>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                                <!-- Skidskola visas separat, men räknas med i totalsumman. -->
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="0" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="20,17" x:Name="EmailTabPanel" Visibility="Collapsed">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="E-posthistorik" FontSize="18" FontWeight="Bold" Foreground="#1E4F8C"/>
+                                        <TextBlock Text="Händelser och leveransstatus för bokningens e-post." FontSize="12" Foreground="#64748B" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <Button x:Name="RetryFailedEmailButton" Content="Skicka igen" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False" Click="RetryFailedEmailButton_Click"/>
+                                </Grid>
+                                <Border Background="#F5F7FA" BorderBrush="#DFE6EE" BorderThickness="1" CornerRadius="10" Padding="18,16" Margin="0,8,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="LEVERANSSTATUS" Foreground="#2A2F36" FontWeight="SemiBold" FontSize="11" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EmailHistoryMessageTextBlock" Text="Laddar e-posthistorik..." Foreground="#64748B" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <DataGrid x:Name="EmailHistoryDataGrid" AlternatingRowBackground="#F8FAFC" RowBackground="White" Foreground="#2A2F36" ColumnHeaderHeight="36" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" SelectionMode="Single" SelectionUnit="FullRow" SelectionChanged="EmailHistoryDataGrid_SelectionChanged" GridLinesVisibility="None" RowHeight="38" Background="White" BorderBrush="#DFE6EE" BorderThickness="1" MaxHeight="300">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Datum" Binding="{Binding DateDisplay}" Width="145"/>
+                                        <DataGridTextColumn Header="Typ" Binding="{Binding EmailType}" Width="120"/>
+                                        <DataGridTextColumn Header="Mottagare" Binding="{Binding RecipientEmail}" Width="*"/>
+                                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                                        <DataGridTextColumn Header="Försök" Binding="{Binding AttemptCount}" Width="65"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock x:Name="EmailHistoryErrorTextBlock" Text="" TextWrapping="Wrap" FontSize="12" Foreground="#475569" Margin="0,10,0,0" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Border>
+
+                    </Grid>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
